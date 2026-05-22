@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Support — CAPP</title>
+  <meta name="description" content="Get help with CAPP — Cap or No Cap. FAQs, contact, and more." />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0a0a;
+      --surface: #141414;
+      --surface2: #1a1a1a;
+      --border: #222222;
+      --orange: #FF6900;
+      --orange-dim: rgba(255, 105, 0, 0.12);
+      --orange-hover: rgba(255, 105, 0, 0.2);
+      --white: #ffffff;
+      --muted: #888888;
+      --body-font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: var(--body-font);
+      font-size: 16px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(10, 10, 10, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      color: var(--white);
+      text-decoration: none;
+    }
+
+    .nav-logo span { color: var(--orange); }
+
+    .nav-link {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-link:hover { color: var(--orange); }
+
+    /* ── HERO ── */
+    .hero {
+      padding: 72px 24px 56px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -120px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(255, 105, 0, 0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .app-icon {
+      width: 96px;
+      height: 96px;
+      background: var(--orange);
+      border-radius: 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+      box-shadow: 0 0 40px rgba(255, 105, 0, 0.35);
+    }
+
+    .app-icon-text {
+      font-size: 36px;
+      font-weight: 900;
+      color: #000;
+      letter-spacing: -2px;
+    }
+
+    .hero h1 {
+      font-size: clamp(36px, 7vw, 64px);
+      font-weight: 900;
+      letter-spacing: -2px;
+      line-height: 1.0;
+      margin-bottom: 8px;
+    }
+
+    .hero h1 span { color: var(--orange); }
+
+    .hero-tagline {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 32px;
+      letter-spacing: 0.2px;
+    }
+
+    .hero-pills {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 100px;
+    }
+
+    /* ── CONTAINER ── */
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    main { padding: 64px 0 96px; }
+
+    /* ── SECTION TITLE ── */
+    .section-title {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 24px;
+    }
+
+    /* ── FAQ ── */
+    .faq-grid { margin-bottom: 64px; }
+
+    .faq-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 10px;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+
+    .faq-item:hover { border-color: rgba(255, 105, 0, 0.3); }
+
+    .faq-item.open { border-color: rgba(255, 105, 0, 0.4); }
+
+    .faq-question {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 22px;
+      cursor: pointer;
+      gap: 16px;
+      background: var(--surface);
+      transition: background 0.2s;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .faq-question:hover { background: var(--surface2); }
+
+    .faq-item.open .faq-question { background: var(--surface2); }
+
+    .faq-q-text {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--white);
+      flex: 1;
+    }
+
+    .faq-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--orange-dim);
+      border: 1px solid rgba(255, 105, 0, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--orange);
+      font-size: 18px;
+      font-weight: 300;
+      line-height: 1;
+      transition: transform 0.25s, background 0.2s;
+    }
+
+    .faq-item.open .faq-icon {
+      transform: rotate(45deg);
+      background: var(--orange-hover);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, padding 0.35s ease;
+      background: var(--surface);
+    }
+
+    .faq-item.open .faq-answer {
+      max-height: 600px;
+    }
+
+    .faq-answer-inner {
+      padding: 0 22px 20px;
+      color: #bbbbbb;
+      font-size: 15px;
+      line-height: 1.75;
+    }
+
+    .faq-answer-inner p { margin-bottom: 10px; }
+    .faq-answer-inner p:last-child { margin-bottom: 0; }
+    .faq-answer-inner strong { color: var(--white); }
+    .faq-answer-inner ol, .faq-answer-inner ul { padding-left: 20px; margin-bottom: 10px; }
+    .faq-answer-inner li { margin-bottom: 6px; }
+
+    a { color: var(--orange); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ── CONTACT ── */
+    .contact-section { margin-bottom: 64px; }
+
+    .contact-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px;
+      text-align: center;
+    }
+
+    .contact-icon {
+      width: 64px;
+      height: 64px;
+      background: var(--orange-dim);
+      border: 1px solid rgba(255, 105, 0, 0.25);
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      font-size: 28px;
+    }
+
+    .contact-card h2 {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+      margin-bottom: 10px;
+    }
+
+    .contact-card p {
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 24px;
+      max-width: 420px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .contact-email-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--orange);
+      color: #000;
+      font-size: 15px;
+      font-weight: 800;
+      padding: 14px 28px;
+      border-radius: 100px;
+      text-decoration: none;
+      transition: opacity 0.2s, transform 0.15s;
+      letter-spacing: 0.2px;
+    }
+
+    .contact-email-btn:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+      text-decoration: none;
+    }
+
+    .contact-sub {
+      margin-top: 20px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .contact-sub a { color: var(--muted); }
+    .contact-sub a:hover { color: var(--orange); }
+
+    /* ── RESPONSE TIME ── */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 24px 0 0;
+    }
+
+    .stat-box {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--orange);
+      letter-spacing: -0.5px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* ── TIPS ── */
+    .tips-section { margin-bottom: 64px; }
+
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .tip-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      transition: border-color 0.2s;
+    }
+
+    .tip-card:hover { border-color: rgba(255, 105, 0, 0.3); }
+
+    .tip-emoji {
+      font-size: 28px;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .tip-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 6px;
+    }
+
+    .tip-desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 24px;
+      text-align: center;
+    }
+
+    .footer-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .footer-logo {
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+    }
+
+    .footer-logo span { color: var(--orange); }
+
+    .footer-links {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .footer-links a {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .footer-copy {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* ── MOBILE ── */
+    @media (max-width: 600px) {
+      .stats-row { grid-template-columns: repeat(3, 1fr); }
+      .contact-card { padding: 24px 20px; }
+    }
+
+    @media (max-width: 400px) {
+      .stats-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a class="nav-logo" href="#">CAPP<span>.</span></a>
+    <a class="nav-link" href="privacy-policy.html">Privacy Policy</a>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="container">
+      <div class="app-icon">
+        <span class="app-icon-text">CAP</span>
+      </div>
+      <h1>CAPP<span>.</span></h1>
+      <p class="hero-tagline">Cap or No Cap — Support Center</p>
+      <div class="hero-pills">
+        <span class="pill">iOS App</span>
+        <span class="pill">Free to Play</span>
+        <span class="pill">Trivia &amp; Games</span>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <div class="container">
+
+      <!-- QUICK TIPS -->
+      <div class="tips-section">
+        <div class="section-title">Quick Tips</div>
+        <div class="tips-grid">
+          <div class="tip-card">
+            <span class="tip-emoji">🎮</span>
+            <div class="tip-title">Just downloaded?</div>
+            <div class="tip-desc">Check the FAQ below to get started fast.</div>
+          </div>
+          <div class="tip-card">
+            <span class="tip-emoji">👑</span>
+            <div class="tip-title">VIP Member?</div>
+            <div class="tip-desc">Use "Restore Purchases" if your perks aren't showing.</div>
+          </div>
+          <div class="tip-card">
+            <span class="tip-emoji">🐛</span>
+            <div class="tip-title">Found a bug?</div>
+            <div class="tip-desc">Email us with your device model and iOS version.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ -->
+      <div class="faq-grid">
+        <div class="section-title">Frequently Asked Questions</div>
+
+        <div class="faq-item open">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span class="faq-q-text">How do I play CAPP?</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              <p>CAPP is a trivia game where you decide if statements are <strong>Cap</strong> (fake / a lie) or <strong>No Cap</strong> (real / the truth). Here's how to get started:</p>
+              <ol>
+                <li>Open the app and tap <strong>Play</strong> to jump into a quick game.</li>
+                <li>Read each statement on screen carefully.</li>
+                <li>Swipe right or tap <strong>No Cap</strong> if you think it's true. Swipe left or tap <strong>Cap</strong> if you think it's false.</li>
+                <li>Score points for correct answers and climb the leaderboard.</li>
+              </ol>
+              <p>The faster you answer, the higher your score multiplier. No cap.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span class="faq-q-text">What does VIP include?</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              <p>VIP membership unlocks the full CAPP experience:</p>
+              <ul>
+                <li><strong>Ad-free gameplay</strong> — no interruptions, just vibes</li>
+                <li><strong>Exclusive card packs</strong> — access to premium trivia categories</li>
+                <li><strong>VIP badge</strong> on your profile and leaderboard</li>
+                <li><strong>Early access</strong> to new game modes and features</li>
+                <li><strong>Unlimited plays</strong> with no daily limits</li>
+              </ul>
+              <p>VIP is a monthly or annual subscription billed through your Apple ID.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span class="faq-q-text">How do I cancel my VIP subscription?</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              <p>Subscriptions are managed entirely through Apple — we don't process payments directly. To cancel:</p>
+              <ol>
+                <li>Open the <strong>Settings</strong> app on your iPhone.</li>
+                <li>Tap your <strong>name</strong> at the top, then <strong>Subscriptions</strong>.</li>
+                <li>Find <strong>CAPP</strong> in the list and tap it.</li>
+                <li>Tap <strong>Cancel Subscription</strong> and confirm.</li>
+              </ol>
+              <p>Your VIP access continues until the end of your current billing period. You won't be charged again after cancellation.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span class="faq-q-text">How do I restore my purchases?</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              <p>If you reinstalled the app, switched devices, or your VIP perks aren't showing up:</p>
+              <ol>
+                <li>Open CAPP and go to <strong>Settings</strong> (gear icon in the top corner).</li>
+                <li>Tap <strong>Restore Purchases</strong>.</li>
+                <li>Make sure you're signed into the same Apple ID that made the original purchase.</li>
+              </ol>
+              <p>Your purchases should restore within a few seconds. If they don't, try signing out and back into your Apple ID in iOS Settings, then repeat the steps above. Still stuck? Email us at <a href="mailto:support@playcapp.app">support@playcapp.app</a>.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span class="faq-q-text">How do I report a bug?</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              <p>We appreciate bug reports — they help us ship faster. Please email <a href="mailto:support@playcapp.app">support@playcapp.app</a> and include:</p>
+              <ul>
+                <li><strong>Device model</strong> (e.g., iPhone 15 Pro)</li>
+                <li><strong>iOS version</strong> (Settings &gt; General &gt; About)</li>
+                <li><strong>App version</strong> (Settings &gt; General &gt; About &gt; CAPP)</li>
+                <li>A <strong>description</strong> of what happened and what you expected</li>
+                <li>A <strong>screenshot or screen recording</strong> if possible</li>
+              </ul>
+              <p>We read every report and respond to bugs that affect the most players first.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span class="faq-q-text">Is CAPP free to play?</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              <p>Yes — CAPP is completely free to download and play. The free experience includes full access to core gameplay, leaderboards, and regular card packs, supported by ads.</p>
+              <p>VIP is an optional subscription that removes ads and unlocks premium content. You never need to pay to enjoy the core game.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span class="faq-q-text">How do I delete my account and data?</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              <p>You can request full deletion of your account and associated data at any time. Email us at <a href="mailto:support@playcapp.app">support@playcapp.app</a> with the subject line <strong>"Data Deletion Request."</strong></p>
+              <p>We'll process your request within 30 days. Note that deleting your account removes all scores, profile data, and VIP entitlements — this action cannot be undone.</p>
+              <p>For more details, see our <a href="privacy-policy.html">Privacy Policy</a>.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- CONTACT -->
+      <div class="contact-section">
+        <div class="section-title">Get in Touch</div>
+        <div class="contact-card">
+          <div class="contact-icon">✉️</div>
+          <h2>We're Here to Help</h2>
+          <p>Can't find the answer above? Hit us up directly. We're a small team and we read every message.</p>
+          <a class="contact-email-btn" href="mailto:support@playcapp.app">
+            support@playcapp.app
+          </a>
+          <div class="contact-sub">
+            Or visit our <a href="privacy-policy.html">Privacy Policy</a>
+          </div>
+          <div class="stats-row">
+            <div class="stat-box">
+              <div class="stat-num">24h</div>
+              <div class="stat-label">Avg. Response</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num">Free</div>
+              <div class="stat-label">To Play</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num">iOS</div>
+              <div class="stat-label">App Store</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">CAPP<span>.</span></div>
+      <div class="footer-links">
+        <a href="support.html">Support</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="mailto:support@playcapp.app">Contact</a>
+      </div>
+      <p class="footer-copy">&copy; 2026 Echo Valley Enterprise LLC. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    function toggleFaq(questionEl) {
+      const item = questionEl.closest('.faq-item');
+      const wasOpen = item.classList.contains('open');
+
+      // Close all open items
+      document.querySelectorAll('.faq-item.open').forEach(el => {
+        el.classList.remove('open');
+      });
+
+      // If it wasn't already open, open it
+      if (!wasOpen) {
+        item.classList.add('open');
+      }
+    }
+  </script>
+
+</body>
+</html>

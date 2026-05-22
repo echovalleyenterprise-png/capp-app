@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — CAPP</title>
+  <meta name="description" content="Privacy Policy for CAPP — Cap or No Cap, by Echo Valley Enterprise LLC." />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0a0a;
+      --surface: #141414;
+      --border: #222222;
+      --orange: #FF6900;
+      --orange-dim: rgba(255, 105, 0, 0.12);
+      --white: #ffffff;
+      --muted: #888888;
+      --body-font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: var(--body-font);
+      font-size: 16px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(10, 10, 10, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      color: var(--white);
+      text-decoration: none;
+    }
+
+    .nav-logo span { color: var(--orange); }
+
+    .nav-link {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-link:hover { color: var(--orange); }
+
+    /* ── HERO ── */
+    .hero {
+      padding: 72px 24px 48px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--orange-dim);
+      color: var(--orange);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 100px;
+      border: 1px solid rgba(255, 105, 0, 0.3);
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(32px, 6vw, 56px);
+      font-weight: 900;
+      letter-spacing: -1.5px;
+      line-height: 1.05;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 span { color: var(--orange); }
+
+    .hero-meta {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* ── LAYOUT ── */
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    main {
+      padding: 56px 0 96px;
+    }
+
+    /* ── SECTIONS ── */
+    .section {
+      margin-bottom: 48px;
+    }
+
+    .section:last-child { margin-bottom: 0; }
+
+    .section-num {
+      display: inline-block;
+      background: var(--orange-dim);
+      color: var(--orange);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+      color: var(--white);
+      margin-bottom: 16px;
+    }
+
+    p {
+      color: #cccccc;
+      margin-bottom: 14px;
+    }
+
+    p:last-child { margin-bottom: 0; }
+
+    ul, ol {
+      padding-left: 20px;
+      margin-bottom: 14px;
+    }
+
+    li {
+      color: #cccccc;
+      margin-bottom: 8px;
+    }
+
+    /* ── CALLOUT BOX ── */
+    .callout {
+      background: var(--orange-dim);
+      border: 1px solid rgba(255, 105, 0, 0.25);
+      border-left: 3px solid var(--orange);
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin: 20px 0;
+    }
+
+    .callout p {
+      color: #f0f0f0;
+      margin: 0;
+      font-size: 15px;
+    }
+
+    /* ── DATA TABLE ── */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+      font-size: 14px;
+    }
+
+    .data-table th {
+      background: var(--surface);
+      color: var(--orange);
+      font-weight: 700;
+      text-align: left;
+      padding: 12px 16px;
+      border-bottom: 2px solid var(--border);
+      font-size: 12px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .data-table td {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      color: #cccccc;
+      vertical-align: top;
+    }
+
+    .data-table tr:last-child td { border-bottom: none; }
+
+    .data-table tr:hover td { background: rgba(255, 255, 255, 0.02); }
+
+    /* ── DIVIDER ── */
+    hr {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 48px 0;
+    }
+
+    /* ── CONTACT ── */
+    .contact-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+      margin-top: 20px;
+    }
+
+    .contact-card p { margin-bottom: 10px; }
+
+    a {
+      color: var(--orange);
+      text-decoration: none;
+    }
+
+    a:hover { text-decoration: underline; }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 24px;
+      text-align: center;
+    }
+
+    .footer-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .footer-logo {
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+    }
+
+    .footer-logo span { color: var(--orange); }
+
+    .footer-links {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .footer-links a {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .footer-copy {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* ── MOBILE ── */
+    @media (max-width: 600px) {
+      .data-table { font-size: 13px; }
+      .data-table th, .data-table td { padding: 10px 12px; }
+      .contact-card { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a class="nav-logo" href="#">CAPP<span>.</span></a>
+    <a class="nav-link" href="support.html">Support &rarr;</a>
+  </nav>
+
+  <div class="hero">
+    <div class="container">
+      <div class="hero-badge">Legal</div>
+      <h1>Privacy <span>Policy</span></h1>
+      <p class="hero-meta">Echo Valley Enterprise LLC &nbsp;·&nbsp; Effective: May 22, 2026</p>
+    </div>
+  </div>
+
+  <main>
+    <div class="container">
+
+      <div class="callout">
+        <p><strong>Short version:</strong> We collect only what we need to run the app. We do not sell your personal data. Ever.</p>
+      </div>
+
+      <!-- 1 -->
+      <div class="section">
+        <div class="section-num">01</div>
+        <h2>About This Policy</h2>
+        <p>This Privacy Policy describes how <strong>Echo Valley Enterprise LLC</strong> ("we," "us," or "our") collects, uses, and shares information when you use <strong>CAPP — Cap or No Cap</strong> ("the App"), available on the Apple App Store.</p>
+        <p>By downloading or using the App, you agree to the practices described in this policy. If you do not agree, please do not use the App.</p>
+      </div>
+
+      <!-- 2 -->
+      <div class="section">
+        <div class="section-num">02</div>
+        <h2>Information We Collect</h2>
+        <p>We collect minimal information necessary to deliver a great experience:</p>
+
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>What We Collect</th>
+              <th>Why</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Device Info</strong></td>
+              <td>Device model, OS version, app version, language/locale, time zone</td>
+              <td>Crash diagnostics, compatibility</td>
+            </tr>
+            <tr>
+              <td><strong>Gameplay Stats</strong></td>
+              <td>Scores, rounds played, win/loss results, feature interactions</td>
+              <td>Leaderboards, analytics, improving the game</td>
+            </tr>
+            <tr>
+              <td><strong>User Profile</strong></td>
+              <td>Username, avatar (if set), account ID</td>
+              <td>Personalization, multiplayer identity</td>
+            </tr>
+            <tr>
+              <td><strong>Purchase Info</strong></td>
+              <td>In-app purchase receipts (processed by Apple)</td>
+              <td>Unlocking VIP features, restoring purchases</td>
+            </tr>
+            <tr>
+              <td><strong>Ad Identifiers</strong></td>
+              <td>IDFA / advertising identifier (subject to your ATT choice)</td>
+              <td>Serving relevant ads via AdMob</td>
+            </tr>
+            <tr>
+              <td><strong>Analytics Events</strong></td>
+              <td>Screen views, button taps, session duration</td>
+              <td>Understanding how players use the App</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p>We do <strong>not</strong> collect your real name, email address, phone number, location, contacts, camera, microphone, or any sensitive personal information unless you voluntarily provide it (e.g., when emailing support).</p>
+      </div>
+
+      <!-- 3 -->
+      <div class="section">
+        <div class="section-num">03</div>
+        <h2>How We Use Your Information</h2>
+        <ul>
+          <li>Operate and improve the App, including game mechanics, balance, and features</li>
+          <li>Display leaderboards and gameplay statistics</li>
+          <li>Process in-app purchases and restore entitlements</li>
+          <li>Serve advertisements through Google AdMob</li>
+          <li>Analyze usage patterns with Firebase Analytics to improve the experience</li>
+          <li>Diagnose crashes and technical issues</li>
+          <li>Respond to support requests you initiate</li>
+        </ul>
+      </div>
+
+      <!-- 4 -->
+      <div class="section">
+        <div class="section-num">04</div>
+        <h2>Third-Party Services</h2>
+        <p>The App uses trusted third-party services. Each operates under its own privacy policy:</p>
+
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Service</th>
+              <th>Purpose</th>
+              <th>Privacy Policy</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Firebase Analytics</strong> (Google)</td>
+              <td>Usage analytics, crash reporting</td>
+              <td><a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">firebase.google.com/support/privacy</a></td>
+            </tr>
+            <tr>
+              <td><strong>Google AdMob</strong></td>
+              <td>In-app advertising</td>
+              <td><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a></td>
+            </tr>
+            <tr>
+              <td><strong>Supabase</strong></td>
+              <td>Backend database (user profiles, scores)</td>
+              <td><a href="https://supabase.com/privacy" target="_blank" rel="noopener">supabase.com/privacy</a></td>
+            </tr>
+            <tr>
+              <td><strong>Apple StoreKit</strong></td>
+              <td>In-app purchases &amp; subscriptions</td>
+              <td><a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">apple.com/legal/privacy</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 5 -->
+      <div class="section">
+        <div class="section-num">05</div>
+        <h2>Advertising &amp; App Tracking Transparency</h2>
+        <p>The App displays ads through Google AdMob. On iOS 14.5 and later, we request your permission through Apple's App Tracking Transparency (ATT) framework before accessing your device's advertising identifier (IDFA).</p>
+        <ul>
+          <li><strong>If you allow tracking:</strong> AdMob may use your IDFA to show personalized ads.</li>
+          <li><strong>If you decline:</strong> You will still see ads, but they will not be personalized. No IDFA is collected.</li>
+        </ul>
+        <p>You can change your ATT choice at any time in <strong>Settings &gt; Privacy &amp; Security &gt; Tracking</strong>.</p>
+      </div>
+
+      <!-- 6 -->
+      <div class="section">
+        <div class="section-num">06</div>
+        <h2>Data Sharing &amp; No Sale of Data</h2>
+        <p>We do <strong>not sell, rent, or trade</strong> your personal information to any third party.</p>
+        <p>We may share data only in these limited circumstances:</p>
+        <ul>
+          <li><strong>Service Providers:</strong> The third-party services listed above (Firebase, AdMob, Supabase) receive data as needed to perform their functions.</li>
+          <li><strong>Legal Requirements:</strong> If required by law, court order, or to protect the rights and safety of our users or the public.</li>
+          <li><strong>Business Transfer:</strong> In connection with a merger, acquisition, or sale of assets, in which case we will notify users and maintain existing privacy commitments.</li>
+        </ul>
+      </div>
+
+      <!-- 7 -->
+      <div class="section">
+        <div class="section-num">07</div>
+        <h2>Children's Privacy</h2>
+        <p>The App is not directed to children under 13. We do not knowingly collect personal information from children under 13. If you believe a child under 13 has provided us with personal information, please contact us at <a href="mailto:support@playcapp.app">support@playcapp.app</a> and we will delete it promptly.</p>
+        <p>If you are located in the European Economic Area, the applicable age threshold may be higher per local law.</p>
+      </div>
+
+      <!-- 8 -->
+      <div class="section">
+        <div class="section-num">08</div>
+        <h2>Data Retention</h2>
+        <p>We retain your data for as long as your account is active or as needed to provide the App's services. Analytics data is retained per Firebase's default retention settings. You may request deletion at any time (see section 10).</p>
+      </div>
+
+      <!-- 9 -->
+      <div class="section">
+        <div class="section-num">09</div>
+        <h2>Security</h2>
+        <p>We use industry-standard measures to protect your information, including encrypted connections (TLS/HTTPS) and access controls on our backend (Supabase). No method of transmission over the internet is 100% secure, and we cannot guarantee absolute security. We will notify affected users of any material data breach as required by applicable law.</p>
+      </div>
+
+      <!-- 10 -->
+      <div class="section">
+        <div class="section-num">10</div>
+        <h2>Your Rights &amp; Data Deletion</h2>
+        <p>You have the right to:</p>
+        <ul>
+          <li>Access the personal data we hold about you</li>
+          <li>Request correction of inaccurate data</li>
+          <li>Request deletion of your data ("right to be forgotten")</li>
+          <li>Object to or restrict certain processing</li>
+          <li>Lodge a complaint with a data protection authority</li>
+        </ul>
+
+        <div class="callout">
+          <p>To request data deletion or exercise any of your privacy rights, email us at <a href="mailto:support@playcapp.app"><strong>support@playcapp.app</strong></a> with the subject line <strong>"Data Deletion Request."</strong> We will respond within 30 days.</p>
+        </div>
+
+        <p>Note: Deleting your data will remove your account, scores, and profile from our systems. Some aggregate, non-identifiable analytics data may be retained.</p>
+      </div>
+
+      <!-- 11 -->
+      <div class="section">
+        <div class="section-num">11</div>
+        <h2>California Privacy Rights (CCPA)</h2>
+        <p>If you are a California resident, you have the right to know what personal information we collect, disclose, or "sell." As noted above, we do not sell personal information. You may submit a request to know or delete by emailing <a href="mailto:support@playcapp.app">support@playcapp.app</a>. We will not discriminate against you for exercising your CCPA rights.</p>
+      </div>
+
+      <!-- 12 -->
+      <div class="section">
+        <div class="section-num">12</div>
+        <h2>Changes to This Policy</h2>
+        <p>We may update this Privacy Policy from time to time. When we do, we will update the "Effective Date" at the top of this page. We encourage you to review this policy periodically. Continued use of the App after changes constitutes your acceptance of the revised policy.</p>
+      </div>
+
+      <!-- 13 -->
+      <div class="section">
+        <div class="section-num">13</div>
+        <h2>Contact Us</h2>
+        <p>Questions, requests, or concerns? Reach out:</p>
+        <div class="contact-card">
+          <p><strong>Echo Valley Enterprise LLC</strong></p>
+          <p>App: CAPP — Cap or No Cap</p>
+          <p>Email: <a href="mailto:support@playcapp.app">support@playcapp.app</a></p>
+          <p>Support page: <a href="support.html">playcapp.app/support</a></p>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">CAPP<span>.</span></div>
+      <div class="footer-links">
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="support.html">Support</a>
+        <a href="mailto:support@playcapp.app">Contact</a>
+      </div>
+      <p class="footer-copy">&copy; 2026 Echo Valley Enterprise LLC. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
