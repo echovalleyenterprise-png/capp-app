@@ -7,7 +7,9 @@
   <meta name="description" content="CAPP is the fast, funny social trivia game where you decide what's cap (lie) and what's no cap (truth). Free on iOS." />
   <meta property="og:title" content="CAPP — Cap or No Cap? You Decide." />
   <meta property="og:description" content="The wildest trivia game on iOS. Tap CAP or NO CAP and find out the truth." />
+  <meta property="og:image" content="iphone_mockup.png" />
   <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -55,6 +57,7 @@
     .nav-logo {
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 2rem;
+      font-weight: 900;
       letter-spacing: 0.05em;
       color: var(--white);
       text-decoration: none;
@@ -62,13 +65,23 @@
 
     .nav-logo span { color: var(--orange); }
 
+    .nav-right { display: flex; align-items: center; gap: 1rem; }
+
+    .nav-link {
+      color: var(--gray-light);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-link:hover { color: var(--white); }
+
     .nav-cta {
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
       background: var(--orange);
       color: var(--white);
-      font-family: 'Plus Jakarta Sans', sans-serif;
       font-weight: 700;
       font-size: 0.85rem;
       letter-spacing: 0.05em;
@@ -94,7 +107,6 @@
       overflow: hidden;
     }
 
-    /* Animated background grid */
     .hero::before {
       content: '';
       position: absolute;
@@ -111,7 +123,6 @@
       100% { background-position: 60px 60px; }
     }
 
-    /* Radial glow */
     .hero::after {
       content: '';
       position: absolute;
@@ -130,7 +141,6 @@
       50% { transform: translate(-50%, -60%) scale(1.08); opacity: 0.7; }
     }
 
-    /* Floating orbs */
     .orb {
       position: absolute;
       border-radius: 50%;
@@ -180,8 +190,8 @@
     }
 
     .hero-headline {
-      font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: clamp(5rem, 18vw, 13rem);
+      font-weight: 900;
       line-height: 0.9;
       letter-spacing: 0.02em;
       color: var(--white);
@@ -254,10 +264,7 @@
 
     .btn-secondary:hover { border-color: var(--orange); color: var(--white); }
 
-    .apple-icon {
-      width: 22px; height: 22px;
-      fill: currentColor;
-    }
+    .apple-icon { width: 22px; height: 22px; fill: currentColor; }
 
     .hero-social-proof {
       margin-top: 3rem;
@@ -273,14 +280,9 @@
     .hero-social-proof .stars { color: var(--orange); letter-spacing: 2px; }
 
     /* ─── SECTIONS BASE ─── */
-    section {
-      padding: 5rem 1.5rem;
-    }
+    section { padding: 5rem 1.5rem; }
 
-    .container {
-      max-width: 1100px;
-      margin: 0 auto;
-    }
+    .container { max-width: 1100px; margin: 0 auto; }
 
     .section-label {
       font-size: 0.75rem;
@@ -292,17 +294,159 @@
     }
 
     .section-title {
-      font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 900;
       line-height: 1;
       letter-spacing: 0.02em;
       color: var(--white);
     }
 
-    /* ─── HOW IT WORKS ─── */
-    #how {
-      background: linear-gradient(180deg, var(--bg) 0%, #0e0e0e 100%);
+    .section-header { margin-bottom: 0; }
+
+    /* ─── TICKER ─── */
+    .ticker-wrap {
+      overflow: hidden;
+      background: rgba(255,105,0,0.06);
+      border-top: 1px solid rgba(255,105,0,0.12);
+      border-bottom: 1px solid rgba(255,105,0,0.12);
+      padding: 0.7rem 0;
+      white-space: nowrap;
     }
+
+    .ticker-inner {
+      display: inline-flex;
+      gap: 0;
+      animation: ticker 24s linear infinite;
+    }
+
+    .ticker-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 0 2.5rem;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.1em;
+      color: var(--orange);
+    }
+
+    .ticker-dot {
+      width: 5px; height: 5px;
+      background: var(--orange);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    @keyframes ticker {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ─── PHONE MOCKUP ─── */
+    #preview {
+      padding: 100px 0;
+      background: #0a0a0a;
+      overflow: hidden;
+    }
+
+    .preview-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      gap: 60px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .phone-wrap {
+      flex: 0 0 auto;
+      position: relative;
+    }
+
+    .phone-glow {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 320px; height: 320px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,105,0,0.25) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .phone-img {
+      width: 260px;
+      max-width: 100%;
+      position: relative;
+      z-index: 1;
+      filter: drop-shadow(0 40px 80px rgba(255,105,0,0.3));
+      animation: floatPhone 4s ease-in-out infinite;
+    }
+
+    @keyframes floatPhone {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-18px); }
+    }
+
+    .preview-copy { flex: 1 1 300px; max-width: 480px; }
+    .preview-copy .section-label { color: var(--orange); font-weight: 700; font-size: 0.9rem; letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 16px; }
+    .preview-copy h2 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 900; color: #fff; line-height: 1.1; margin-bottom: 24px; }
+    .preview-copy h2 span { color: var(--orange); }
+    .preview-copy p { color: rgba(255,255,255,0.65); font-size: 1.05rem; line-height: 1.7; margin-bottom: 32px; }
+    .preview-copy p strong { color: #fff; }
+
+    .pill-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .pill {
+      background: rgba(255,105,0,0.12);
+      border: 1px solid rgba(255,105,0,0.3);
+      border-radius: 50px;
+      padding: 10px 20px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--orange);
+    }
+
+    /* ─── STATS BAR ─── */
+    .stats-bar {
+      background: linear-gradient(90deg, #111 0%, #0d0d0d 100%);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 3rem 1.5rem;
+    }
+
+    .stats-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+
+    .stat-item { text-align: center; }
+
+    .stat-num {
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      font-weight: 900;
+      color: var(--orange);
+      line-height: 1;
+      letter-spacing: 0.02em;
+      display: block;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--gray);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-top: 0.4rem;
+      display: block;
+    }
+
+    /* ─── HOW IT WORKS ─── */
+    #how { background: linear-gradient(180deg, var(--bg) 0%, #0e0e0e 100%); }
 
     .how-grid {
       display: grid;
@@ -336,47 +480,30 @@
     .how-card:hover::before { opacity: 1; }
 
     .how-number {
-      font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 4rem;
+      font-weight: 900;
       color: var(--orange);
       opacity: 0.2;
       line-height: 1;
       margin-bottom: 0.5rem;
     }
 
-    .how-emoji {
-      font-size: 3rem;
-      margin-bottom: 1rem;
-      display: block;
-    }
+    .how-emoji { font-size: 3rem; margin-bottom: 1rem; display: block; }
 
     .how-card h3 {
-      font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 1.6rem;
+      font-weight: 800;
       letter-spacing: 0.04em;
       color: var(--white);
       margin-bottom: 0.75rem;
     }
 
-    .how-card p {
-      font-size: 0.95rem;
-      color: var(--gray);
-      line-height: 1.6;
-    }
+    .how-card p { font-size: 0.95rem; color: var(--gray); line-height: 1.6; }
 
-    .how-connector {
-      display: none;
-      color: var(--orange);
-      font-size: 2rem;
-      align-self: center;
-    }
+    .how-connector { display: none; color: var(--orange); font-size: 2rem; align-self: center; }
 
     @media (min-width: 900px) {
-      .how-grid {
-        display: flex;
-        align-items: stretch;
-        gap: 0;
-      }
+      .how-grid { display: flex; align-items: stretch; gap: 0; }
       .how-card { flex: 1; border-radius: 0; }
       .how-card:first-child { border-radius: 20px 0 0 20px; }
       .how-card:last-child { border-radius: 0 20px 20px 0; }
@@ -384,9 +511,7 @@
     }
 
     /* ─── FEATURES ─── */
-    #features {
-      background: var(--bg);
-    }
+    #features { background: var(--bg); }
 
     .features-grid {
       display: grid;
@@ -419,25 +544,17 @@
     .feature-card:hover { border-color: rgba(255,105,0,0.25); transform: translateY(-3px); }
     .feature-card:hover::after { transform: scaleX(1); }
 
-    .feature-icon {
-      font-size: 2.25rem;
-      margin-bottom: 1rem;
-      display: block;
-    }
+    .feature-icon { font-size: 2.25rem; margin-bottom: 1rem; display: block; }
 
     .feature-card h3 {
-      font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 1.5rem;
+      font-weight: 800;
       letter-spacing: 0.04em;
       color: var(--white);
       margin-bottom: 0.5rem;
     }
 
-    .feature-card p {
-      font-size: 0.9rem;
-      color: var(--gray);
-      line-height: 1.65;
-    }
+    .feature-card p { font-size: 0.9rem; color: var(--gray); line-height: 1.65; }
 
     .feature-badge {
       display: inline-block;
@@ -453,10 +570,37 @@
       border-radius: 100px;
     }
 
-    /* ─── SAMPLE STATEMENTS ─── */
-    #statements {
-      background: #0d0d0d;
+    /* ─── CATEGORIES ─── */
+    #categories { background: #0d0d0d; }
+
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1rem;
+      margin-top: 3rem;
     }
+
+    .cat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem 1rem;
+      text-align: center;
+      transition: border-color 0.3s, transform 0.25s, background 0.25s;
+      cursor: default;
+    }
+
+    .cat-card:hover {
+      border-color: rgba(255,105,0,0.3);
+      background: rgba(255,105,0,0.05);
+      transform: translateY(-3px);
+    }
+
+    .cat-emoji { font-size: 2rem; display: block; margin-bottom: 0.5rem; }
+    .cat-name { font-size: 0.9rem; font-weight: 700; color: var(--white); }
+
+    /* ─── SAMPLE STATEMENTS ─── */
+    #statements { background: var(--bg); }
 
     .statements-grid {
       display: grid;
@@ -487,10 +631,7 @@
       margin-bottom: 1.25rem;
     }
 
-    .statement-btns {
-      display: flex;
-      gap: 0.75rem;
-    }
+    .statement-btns { display: flex; gap: 0.75rem; }
 
     .stmt-btn {
       flex: 1;
@@ -504,18 +645,11 @@
       cursor: pointer;
       transition: all 0.2s;
       background: transparent;
+      font-family: 'Plus Jakarta Sans', sans-serif;
     }
 
-    .stmt-btn.cap-btn {
-      border-color: rgba(255, 70, 70, 0.4);
-      color: #ff6b6b;
-    }
-
-    .stmt-btn.nocap-btn {
-      border-color: rgba(50, 200, 130, 0.4);
-      color: #4ade80;
-    }
-
+    .stmt-btn.cap-btn { border-color: rgba(255, 70, 70, 0.4); color: #ff6b6b; }
+    .stmt-btn.nocap-btn { border-color: rgba(50, 200, 130, 0.4); color: #4ade80; }
     .stmt-btn.cap-btn:hover { background: rgba(255,70,70,0.15); }
     .stmt-btn.nocap-btn:hover { background: rgba(50,200,130,0.15); }
 
@@ -535,43 +669,22 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .statement-reveal.is-cap {
-      background: rgba(255, 70, 70, 0.1);
-      border: 1px solid rgba(255, 70, 70, 0.25);
-      color: #ff9999;
-    }
+    .statement-reveal.is-cap { background: rgba(255, 70, 70, 0.1); border: 1px solid rgba(255, 70, 70, 0.25); color: #ff9999; }
+    .statement-reveal.is-nocap { background: rgba(50, 200, 130, 0.1); border: 1px solid rgba(50, 200, 130, 0.25); color: #86efac; }
 
-    .statement-reveal.is-nocap {
-      background: rgba(50, 200, 130, 0.1);
-      border: 1px solid rgba(50, 200, 130, 0.25);
-      color: #86efac;
-    }
-
-    .reveal-label {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 1.3rem;
-      letter-spacing: 0.08em;
-      display: block;
-      margin-bottom: 0.25rem;
-    }
-
+    .reveal-label { font-size: 1.3rem; font-weight: 900; letter-spacing: 0.08em; display: block; margin-bottom: 0.25rem; }
     .statement-reveal.is-cap .reveal-label { color: #ff6b6b; }
     .statement-reveal.is-nocap .reveal-label { color: #4ade80; }
 
-    .tap-hint {
-      text-align: center;
-      color: var(--gray);
-      font-size: 0.8rem;
-      margin-top: 2rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-    }
+    .tap-hint { text-align: center; color: var(--gray); font-size: 0.8rem; margin-top: 2rem; letter-spacing: 0.1em; text-transform: uppercase; }
+
+    .stmt-btn.selected-cap { background: rgba(255,70,70,0.2); border-color: #ff6b6b; }
+    .stmt-btn.selected-nocap { background: rgba(50,200,130,0.2); border-color: #4ade80; }
+    .stmt-btn.wrong-cap { background: rgba(255,70,70,0.05); border-color: rgba(255,70,70,0.2); opacity: 0.4; }
+    .stmt-btn.wrong-nocap { background: rgba(50,200,130,0.05); border-color: rgba(50,200,130,0.2); opacity: 0.4; }
 
     /* ─── DOWNLOAD CTA ─── */
-    #download {
-      background: var(--bg);
-      text-align: center;
-    }
+    #download { background: var(--bg); text-align: center; }
 
     .cta-box {
       background: linear-gradient(135deg, #141414 0%, #1a1000 50%, #141414 100%);
@@ -585,11 +698,9 @@
     .cta-box::before {
       content: '';
       position: absolute;
-      top: -50%;
-      left: 50%;
+      top: -50%; left: 50%;
       transform: translateX(-50%);
-      width: 600px;
-      height: 600px;
+      width: 600px; height: 600px;
       background: radial-gradient(circle, rgba(255,105,0,0.08), transparent 60%);
       pointer-events: none;
     }
@@ -597,8 +708,8 @@
     .cta-box-content { position: relative; z-index: 1; }
 
     .cta-headline {
-      font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: clamp(3rem, 10vw, 7rem);
+      font-weight: 900;
       line-height: 0.95;
       letter-spacing: 0.02em;
       color: var(--white);
@@ -632,19 +743,12 @@
     }
 
     .app-store-badge:hover { transform: scale(1.04); box-shadow: 0 0 60px rgba(255,255,255,0.2); }
-
     .app-store-badge svg { width: 28px; height: 28px; }
-
     .app-store-badge-text { text-align: left; }
     .app-store-badge-text .get { font-size: 0.7rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.1em; display: block; }
-    .app-store-badge-text .store { font-size: 1.2rem; font-family: 'Plus Jakarta Sans', sans-serif; letter-spacing: 0.05em; display: block; }
+    .app-store-badge-text .store { font-size: 1.2rem; font-weight: 900; letter-spacing: 0.05em; display: block; }
 
-    .cta-note {
-      margin-top: 1.25rem;
-      font-size: 0.85rem;
-      color: var(--gray);
-      letter-spacing: 0.05em;
-    }
+    .cta-note { margin-top: 1.25rem; font-size: 0.85rem; color: var(--gray); letter-spacing: 0.05em; }
 
     .cta-stats {
       display: flex;
@@ -656,21 +760,8 @@
     }
 
     .cta-stat { text-align: center; }
-
-    .cta-stat-num {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 2.5rem;
-      color: var(--orange);
-      letter-spacing: 0.05em;
-      display: block;
-    }
-
-    .cta-stat-label {
-      font-size: 0.75rem;
-      color: var(--gray);
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-    }
+    .cta-stat-num { font-size: 2.5rem; font-weight: 900; color: var(--orange); letter-spacing: 0.05em; display: block; }
+    .cta-stat-label { font-size: 0.75rem; color: var(--gray); text-transform: uppercase; letter-spacing: 0.12em; }
 
     /* ─── FOOTER ─── */
     footer {
@@ -680,12 +771,13 @@
     }
 
     .footer-logo {
-      font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 2rem;
+      font-weight: 900;
       color: var(--white);
       letter-spacing: 0.05em;
       margin-bottom: 1rem;
       display: inline-block;
+      text-decoration: none;
     }
 
     .footer-logo span { color: var(--orange); }
@@ -707,12 +799,7 @@
     }
 
     .footer-links a:hover { color: var(--white); }
-
-    .footer-copy {
-      font-size: 0.8rem;
-      color: var(--gray);
-      opacity: 0.6;
-    }
+    .footer-copy { font-size: 0.8rem; color: var(--gray); opacity: 0.6; }
 
     /* ─── SCROLL ANIMATIONS ─── */
     .fade-in {
@@ -721,10 +808,7 @@
       transition: opacity 0.6s ease, transform 0.6s ease;
     }
 
-    .fade-in.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
 
     .fade-in-delay-1 { transition-delay: 0.1s; }
     .fade-in-delay-2 { transition-delay: 0.2s; }
@@ -745,74 +829,12 @@
     /* ─── MOBILE ─── */
     @media (max-width: 640px) {
       nav { padding: 0.85rem 1rem; }
+      .nav-link { display: none; }
       .how-grid { gap: 1rem; }
       .features-grid { grid-template-columns: 1fr; }
       .cta-stats { gap: 1.5rem; }
+      .cat-grid { grid-template-columns: repeat(3, 1fr); }
     }
-
-    /* ─── TICKER ─── */
-    .ticker-wrap {
-      overflow: hidden;
-      background: rgba(255,105,0,0.06);
-      border-top: 1px solid rgba(255,105,0,0.12);
-      border-bottom: 1px solid rgba(255,105,0,0.12);
-      padding: 0.7rem 0;
-      white-space: nowrap;
-    }
-
-    .ticker-inner {
-      display: inline-flex;
-      gap: 0;
-      animation: ticker 20s linear infinite;
-    }
-
-    .ticker-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 1rem;
-      padding: 0 2.5rem;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 1.05rem;
-      letter-spacing: 0.1em;
-      color: var(--orange);
-    }
-
-    .ticker-dot {
-      width: 5px; height: 5px;
-      background: var(--orange);
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
-
-    @keyframes ticker {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
-
-    /* ─── SELECTED STATE ─── */
-    .stmt-btn.selected-cap {
-      background: rgba(255,70,70,0.2);
-      border-color: #ff6b6b;
-    }
-
-    .stmt-btn.selected-nocap {
-      background: rgba(50,200,130,0.2);
-      border-color: #4ade80;
-    }
-
-    .stmt-btn.wrong-cap {
-      background: rgba(255,70,70,0.05);
-      border-color: rgba(255,70,70,0.2);
-      opacity: 0.4;
-    }
-
-    .stmt-btn.wrong-nocap {
-      background: rgba(50,200,130,0.05);
-      border-color: rgba(50,200,130,0.2);
-      opacity: 0.4;
-    }
-
-    .section-header { margin-bottom: 0; }
   </style>
 </head>
 <body>
@@ -820,10 +842,14 @@
   <!-- ─── NAV ─── -->
   <nav>
     <a href="#" class="nav-logo">C<span>A</span>PP</a>
-    <a href="https://apps.apple.com/app/capp" class="nav-cta" target="_blank" rel="noopener">
-      <svg class="apple-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
-      Download Free
-    </a>
+    <div class="nav-right">
+      <a href="#how" class="nav-link">How It Works</a>
+      <a href="#statements" class="nav-link">Try It</a>
+      <a href="https://apps.apple.com/app/capp" class="nav-cta" target="_blank" rel="noopener">
+        <svg class="apple-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+        Download Free
+      </a>
+    </div>
   </nav>
 
   <!-- ─── HERO ─── -->
@@ -841,7 +867,7 @@
           <svg class="apple-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
           Download on App Store
         </a>
-        <a href="#how" class="btn-secondary">How It Works ↓</a>
+        <a href="#how" class="btn-secondary">See How It Works ↓</a>
       </div>
       <div class="hero-social-proof">
         <span class="stars">★★★★★</span>
@@ -859,6 +885,8 @@
       <span class="ticker-item"><span class="ticker-dot"></span> HUMANS ONLY USE 10% OF THEIR BRAIN</span>
       <span class="ticker-item"><span class="ticker-dot"></span> GOLDFISH HAVE 3-SECOND MEMORIES</span>
       <span class="ticker-item"><span class="ticker-dot"></span> LIGHTNING NEVER STRIKES THE SAME PLACE TWICE</span>
+      <span class="ticker-item"><span class="ticker-dot"></span> SHARKS ARE OLDER THAN TREES</span>
+      <span class="ticker-item"><span class="ticker-dot"></span> CLEOPATRA LIVED CLOSER TO THE MOON LANDING THAN THE PYRAMIDS</span>
       <!-- duplicate for seamless loop -->
       <span class="ticker-item"><span class="ticker-dot"></span> YOU CAN SNEEZE WITH YOUR EYES OPEN</span>
       <span class="ticker-item"><span class="ticker-dot"></span> THE EIFFEL TOWER GROWS 6 INCHES IN SUMMER</span>
@@ -866,84 +894,57 @@
       <span class="ticker-item"><span class="ticker-dot"></span> HUMANS ONLY USE 10% OF THEIR BRAIN</span>
       <span class="ticker-item"><span class="ticker-dot"></span> GOLDFISH HAVE 3-SECOND MEMORIES</span>
       <span class="ticker-item"><span class="ticker-dot"></span> LIGHTNING NEVER STRIKES THE SAME PLACE TWICE</span>
+      <span class="ticker-item"><span class="ticker-dot"></span> SHARKS ARE OLDER THAN TREES</span>
+      <span class="ticker-item"><span class="ticker-dot"></span> CLEOPATRA LIVED CLOSER TO THE MOON LANDING THAN THE PYRAMIDS</span>
     </div>
   </div>
 
-  <!-- ─── PHONE MOCKUP SHOWCASE ─── -->
-  <section id="preview" style="padding: 100px 0; background: #0a0a0a; overflow: hidden;">
-    <div class="container" style="max-width: 1100px; margin: 0 auto; padding: 0 24px;">
-      <div style="display: flex; align-items: center; gap: 60px; flex-wrap: wrap; justify-content: center;">
+  <!-- ─── STATS BAR ─── -->
+  <div class="stats-bar">
+    <div class="stats-inner">
+      <div class="stat-item fade-in">
+        <span class="stat-num">1,427</span>
+        <span class="stat-label">Questions</span>
+      </div>
+      <div class="stat-item fade-in fade-in-delay-1">
+        <span class="stat-num">8</span>
+        <span class="stat-label">Categories</span>
+      </div>
+      <div class="stat-item fade-in fade-in-delay-2">
+        <span class="stat-num">Daily</span>
+        <span class="stat-label">New Challenges</span>
+      </div>
+      <div class="stat-item fade-in fade-in-delay-3">
+        <span class="stat-num">100%</span>
+        <span class="stat-label">Free to Start</span>
+      </div>
+    </div>
+  </div>
 
-        <!-- Left: iPhone mockup -->
-        <div class="fade-in" style="flex: 0 0 auto; position: relative;">
-          <!-- Glow behind phone -->
-          <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
-                      width: 320px; height: 320px; border-radius: 50%;
-                      background: radial-gradient(circle, rgba(255,105,0,0.25) 0%, transparent 70%);
-                      pointer-events: none;"></div>
-          <img src="iphone_mockup.png" alt="CAPP game on iPhone"
-               style="width: 260px; max-width: 100%; position: relative; z-index: 1;
-                      filter: drop-shadow(0 40px 80px rgba(255,105,0,0.3));
-                      animation: float 4s ease-in-out infinite;" />
+  <!-- ─── PHONE MOCKUP ─── -->
+  <section id="preview">
+    <div class="preview-inner">
+      <div class="phone-wrap fade-in">
+        <div class="phone-glow"></div>
+        <img src="iphone_mockup.png" alt="CAPP game on iPhone" class="phone-img" />
+      </div>
+      <div class="preview-copy fade-in">
+        <p class="section-label">See It In Action</p>
+        <h2>One statement.<br>Two choices.<br><span>Zero mercy.</span></h2>
+        <p>
+          A wild statement hits your screen. You've got seconds to decide — is it
+          <strong>CAP</strong> (a lie) or <strong>NO CAP</strong> (the truth)?
+          Bank your streak, multiply your score, and find out how you really stack up.
+        </p>
+        <div class="pill-row">
+          <div class="pill">🔥 Streak Multipliers</div>
+          <div class="pill">⏱ Timed Rounds</div>
+          <div class="pill">📊 1,427 Questions</div>
+          <div class="pill">🏆 Global Leaderboards</div>
         </div>
-
-        <!-- Right: copy -->
-        <div class="fade-in" style="flex: 1 1 300px; max-width: 480px;">
-          <p style="color: #FF6900; font-family: 'Plus Jakarta Sans', sans-serif;
-                    font-weight: 700; font-size: 0.9rem; letter-spacing: 0.15em;
-                    text-transform: uppercase; margin-bottom: 16px;">See It In Action</p>
-          <h2 style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 900;
-                     font-size: clamp(2rem, 5vw, 3.2rem); color: #fff;
-                     line-height: 1.1; margin-bottom: 24px;">
-            One statement.<br>Two choices.<br><span style="color: #FF6900;">Zero mercy.</span>
-          </h2>
-          <p style="font-family: 'Plus Jakarta Sans', sans-serif; color: rgba(255,255,255,0.65);
-                    font-size: 1.05rem; line-height: 1.7; margin-bottom: 32px;">
-            A wild statement hits your screen. You've got seconds to decide — is it
-            <strong style="color:#fff">CAP</strong> (a lie) or
-            <strong style="color:#fff">NO CAP</strong> (the truth)?
-            Bank your streak, multiply your score, and find out how you really stack up.
-          </p>
-
-          <!-- mini stat pills -->
-          <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-            <div style="background: rgba(255,105,0,0.12); border: 1px solid rgba(255,105,0,0.3);
-                        border-radius: 50px; padding: 10px 20px;
-                        font-family: 'Plus Jakarta Sans', sans-serif;
-                        font-weight: 700; font-size: 0.9rem; color: #FF6900;">
-              🔥 Streak Multipliers
-            </div>
-            <div style="background: rgba(255,105,0,0.12); border: 1px solid rgba(255,105,0,0.3);
-                        border-radius: 50px; padding: 10px 20px;
-                        font-family: 'Plus Jakarta Sans', sans-serif;
-                        font-weight: 700; font-size: 0.9rem; color: #FF6900;">
-              ⏱ Timed Rounds
-            </div>
-            <div style="background: rgba(255,105,0,0.12); border: 1px solid rgba(255,105,0,0.3);
-                        border-radius: 50px; padding: 10px 20px;
-                        font-family: 'Plus Jakarta Sans', sans-serif;
-                        font-weight: 700; font-size: 0.9rem; color: #FF6900;">
-              📊 1,000+ Questions
-            </div>
-            <div style="background: rgba(255,105,0,0.12); border: 1px solid rgba(255,105,0,0.3);
-                        border-radius: 50px; padding: 10px 20px;
-                        font-family: 'Plus Jakarta Sans', sans-serif;
-                        font-weight: 700; font-size: 0.9rem; color: #FF6900;">
-              🏆 Global Leaderboards
-            </div>
-          </div>
-        </div>
-
       </div>
     </div>
   </section>
-
-  <style>
-    @keyframes float {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-18px); }
-    }
-  </style>
 
   <!-- ─── HOW IT WORKS ─── -->
   <section id="how">
@@ -977,6 +978,26 @@
     </div>
   </section>
 
+  <!-- ─── CATEGORIES ─── -->
+  <section id="categories" style="background: #0d0d0d;">
+    <div class="container">
+      <div class="section-header fade-in">
+        <p class="section-label">What You'll Play</p>
+        <h2 class="section-title">8 Categories.<br>Zero Filter.</h2>
+      </div>
+      <div class="cat-grid" style="margin-top: 3rem;">
+        <div class="cat-card fade-in fade-in-delay-1"><span class="cat-emoji">🎵</span><span class="cat-name">Music</span></div>
+        <div class="cat-card fade-in fade-in-delay-1"><span class="cat-emoji">💰</span><span class="cat-name">Money</span></div>
+        <div class="cat-card fade-in fade-in-delay-2"><span class="cat-emoji">❤️</span><span class="cat-name">Dating</span></div>
+        <div class="cat-card fade-in fade-in-delay-2"><span class="cat-emoji">📱</span><span class="cat-name">Social Media</span></div>
+        <div class="cat-card fade-in fade-in-delay-3"><span class="cat-emoji">🏆</span><span class="cat-name">Sports</span></div>
+        <div class="cat-card fade-in fade-in-delay-3"><span class="cat-emoji">🌍</span><span class="cat-name">Pop Culture</span></div>
+        <div class="cat-card fade-in fade-in-delay-4"><span class="cat-emoji">🤯</span><span class="cat-name">Weird Facts</span></div>
+        <div class="cat-card fade-in fade-in-delay-4"><span class="cat-emoji">📅</span><span class="cat-name">Everyday Life</span></div>
+      </div>
+    </div>
+  </section>
+
   <!-- ─── FEATURES ─── -->
   <section id="features">
     <div class="container">
@@ -1005,7 +1026,7 @@
         </div>
         <div class="feature-card fade-in fade-in-delay-4">
           <span class="feature-icon">❓</span>
-          <h3>1000+ Questions</h3>
+          <h3>1,427+ Questions</h3>
           <p>From pop culture to science to "wait is that actually real?" — our massive library keeps every session fresh.</p>
           <span class="feature-badge">Always Growing</span>
         </div>
@@ -1026,16 +1047,16 @@
   </section>
 
   <!-- ─── SAMPLE STATEMENTS ─── -->
-  <section id="statements">
+  <section id="statements" style="background: #0d0d0d;">
     <div class="container">
       <div class="section-header fade-in">
         <p class="section-label">Try It Right Now</p>
         <h2 class="section-title">Cap or No Cap?<br>You Tell Us.</h2>
       </div>
-      <p class="tap-hint fade-in">Tap CAP or NO CAP to reveal the answer</p>
+      <p class="tap-hint fade-in" style="margin-top: 1rem;">Tap CAP or NO CAP to reveal the answer</p>
       <div class="statements-grid">
 
-        <div class="statement-card fade-in fade-in-delay-1" data-answer="nocap" data-explanation="No Cap — It's actually true. Truck drivers hauling specialized loads like hazmat or oversized freight can earn $300K+ per year.">
+        <div class="statement-card fade-in fade-in-delay-1" data-answer="nocap" data-explanation="Truck drivers hauling specialized loads like hazmat or oversized freight can earn $300K+ per year.">
           <p class="statement-text">"You can make $300K a year as a truck driver."</p>
           <div class="statement-btns">
             <button class="stmt-btn cap-btn" data-choice="cap">🧢 CAP</button>
@@ -1044,7 +1065,7 @@
           <div class="statement-reveal"></div>
         </div>
 
-        <div class="statement-card fade-in fade-in-delay-2" data-answer="cap" data-explanation="CAP — Total myth. The Great Wall of China is NOT visible from space with the naked eye. Astronauts confirmed it.">
+        <div class="statement-card fade-in fade-in-delay-2" data-answer="cap" data-explanation="Total myth. The Great Wall of China is NOT visible from space with the naked eye. Astronauts confirmed it.">
           <p class="statement-text">"The Great Wall of China is visible from space with the naked eye."</p>
           <div class="statement-btns">
             <button class="stmt-btn cap-btn" data-choice="cap">🧢 CAP</button>
@@ -1053,7 +1074,7 @@
           <div class="statement-reveal"></div>
         </div>
 
-        <div class="statement-card fade-in fade-in-delay-3" data-answer="nocap" data-explanation="No Cap — For real. The Eiffel Tower can grow up to 6 inches taller in summer heat due to thermal expansion of the iron.">
+        <div class="statement-card fade-in fade-in-delay-3" data-answer="nocap" data-explanation="For real. The Eiffel Tower can grow up to 6 inches taller in summer heat due to thermal expansion of the iron.">
           <p class="statement-text">"The Eiffel Tower grows 6 inches taller in summer."</p>
           <div class="statement-btns">
             <button class="stmt-btn cap-btn" data-choice="cap">🧢 CAP</button>
@@ -1062,8 +1083,26 @@
           <div class="statement-reveal"></div>
         </div>
 
-        <div class="statement-card fade-in fade-in-delay-4" data-answer="cap" data-explanation="CAP — Pure cap. Goldfish actually have memory spans of months, not 3 seconds. That myth has been debunked many times over.">
+        <div class="statement-card fade-in fade-in-delay-4" data-answer="cap" data-explanation="Pure cap. Goldfish actually have memory spans of months, not 3 seconds. That myth has been debunked many times.">
           <p class="statement-text">"Goldfish only have a 3-second memory."</p>
+          <div class="statement-btns">
+            <button class="stmt-btn cap-btn" data-choice="cap">🧢 CAP</button>
+            <button class="stmt-btn nocap-btn" data-choice="nocap">✅ NO CAP</button>
+          </div>
+          <div class="statement-reveal"></div>
+        </div>
+
+        <div class="statement-card fade-in fade-in-delay-1" data-answer="nocap" data-explanation="No cap — sharks appeared around 450 million years ago, while trees evolved roughly 350 million years ago.">
+          <p class="statement-text">"Sharks are older than trees."</p>
+          <div class="statement-btns">
+            <button class="stmt-btn cap-btn" data-choice="cap">🧢 CAP</button>
+            <button class="stmt-btn nocap-btn" data-choice="nocap">✅ NO CAP</button>
+          </div>
+          <div class="statement-reveal"></div>
+        </div>
+
+        <div class="statement-card fade-in fade-in-delay-2" data-answer="cap" data-explanation="Cap — you burn slightly more calories watching TV than sleeping, since your brain is more active while awake.">
+          <p class="statement-text">"You burn more calories sleeping than watching TV."</p>
           <div class="statement-btns">
             <button class="stmt-btn cap-btn" data-choice="cap">🧢 CAP</button>
             <button class="stmt-btn nocap-btn" data-choice="nocap">✅ NO CAP</button>
@@ -1082,7 +1121,7 @@
         <div class="cta-box-content">
           <p class="section-label" style="margin-bottom: 0.5rem;">Free Download</p>
           <h2 class="cta-headline">Stop Capping.<br><span>Start Playing.</span></h2>
-          <p class="cta-sub">Join the fastest-growing trivia community on iOS. Daily challenges, leaderboards, and 1000+ wild questions — all free.</p>
+          <p class="cta-sub">Join the fastest-growing trivia community on iOS. Daily challenges, leaderboards, and 1,400+ wild questions — all free.</p>
           <a href="https://apps.apple.com/app/capp" class="app-store-badge" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
             <div class="app-store-badge-text">
@@ -1093,7 +1132,7 @@
           <p class="cta-note">Free — Available on iOS &nbsp;·&nbsp; No Account Required</p>
           <div class="cta-stats">
             <div class="cta-stat">
-              <span class="cta-stat-num">1K+</span>
+              <span class="cta-stat-num">1,427+</span>
               <span class="cta-stat-label">Questions</span>
             </div>
             <div class="cta-stat">
@@ -1110,12 +1149,13 @@
     </div>
   </section>
 
-  <!-- ─── FOOTER ─── */-->
+  <!-- ─── FOOTER ─── -->
   <footer>
     <a href="#" class="footer-logo">C<span>A</span>PP</a>
     <div class="footer-links">
       <a href="privacy-policy.html">Privacy Policy</a>
       <a href="support.html">Support</a>
+      <a href="#how">How It Works</a>
       <a href="https://apps.apple.com/app/capp" target="_blank" rel="noopener">Download on iOS</a>
     </div>
     <p class="footer-copy">&copy; 2026 Echo Valley Enterprise LLC. All rights reserved.</p>
@@ -1126,11 +1166,9 @@
     // Intersection Observer for fade-in animations
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-        }
+        if (entry.isIntersecting) entry.target.classList.add('visible');
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
 
     document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
 
@@ -1146,7 +1184,6 @@
         const isCorrect = choice === answer;
         const isCap = answer === 'cap';
 
-        // Style buttons
         capBtn.className = 'stmt-btn cap-btn';
         nocapBtn.className = 'stmt-btn nocap-btn';
 
@@ -1156,33 +1193,27 @@
           nocapBtn.classList.add(isCorrect ? 'selected-nocap' : 'wrong-nocap');
         }
 
-        // Show the correct answer highlight
-        if (isCap) {
-          capBtn.classList.add('selected-cap');
-        } else {
-          nocapBtn.classList.add('selected-nocap');
-        }
+        if (isCap) { capBtn.classList.add('selected-cap'); }
+        else { nocapBtn.classList.add('selected-nocap'); }
 
-        // Show reveal
         reveal.style.display = 'block';
         reveal.className = `statement-reveal ${isCap ? 'is-cap' : 'is-nocap'}`;
-
         const resultEmoji = isCorrect ? '🎯 Correct!' : '❌ Wrong!';
-        reveal.innerHTML = `<span class="reveal-label">${isCap ? '🧢 CAP' : '✅ NO CAP'} — ${resultEmoji}</span>${explanation.replace(/^(CAP|No Cap)\s*—\s*/, '')}`;
+        reveal.innerHTML = `<span class="reveal-label">${isCap ? '🧢 CAP' : '✅ NO CAP'} — ${resultEmoji}</span>${explanation}`;
+
+        capBtn.disabled = true;
+        nocapBtn.disabled = true;
       }
 
       capBtn.addEventListener('click', () => handleChoice('cap'));
       nocapBtn.addEventListener('click', () => handleChoice('nocap'));
     });
 
-    // Smooth scroll for anchor links
+    // Smooth scroll
     document.querySelectorAll('a[href^="#"]').forEach(a => {
       a.addEventListener('click', e => {
         const target = document.querySelector(a.getAttribute('href'));
-        if (target) {
-          e.preventDefault();
-          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
+        if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
       });
     });
   </script>
